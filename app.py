@@ -1,19 +1,16 @@
 import os
 import streamlit as st
+import os
+import sys
+from pathlib import Path
 
-# Load API key from Streamlit Secrets
-try:
-    if "GEMINI_API_KEY" in st.secrets:
-        os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+BASE_DIR = Path(__file__).resolve().parent
 
-    if "GEMINI_MODEL" in st.secrets:
-        os.environ["GEMINI_MODEL"] = st.secrets["GEMINI_MODEL"]
-
-except Exception:
-    pass
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 
 from brain.gemini_client import GeminiClient
-
+ 
 
 # Page configuration
 st.set_page_config(
