@@ -1,5 +1,3 @@
-?variant="standard" id="82641"}
-```python
 import os
 import streamlit as st
 
