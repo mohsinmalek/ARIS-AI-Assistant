@@ -1,15 +1,22 @@
 import os
 import streamlit as st
-
-# Load API key from Streamlit Secrets
+from brain.gemini_client import GeminiClient
 
 # Load API key from Streamlit Secrets
 
 try:
-if "GEMINI_API_KEY" in st.secrets:
-os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+    api_key = st.secrets.get("GEMINI_API_KEY", "")
+    model = st.secrets.get("GEMINI_MODEL", "")
 
-from brain.gemini_client import GeminiClient
+    if api_key:
+        os.environ["GEMINI_API_KEY"] = api_key
+
+    if model:
+        os.environ["GEMINI_MODEL"] = model
+
+except Exception:
+    pass
+ 
 
 # Page configuration
 
