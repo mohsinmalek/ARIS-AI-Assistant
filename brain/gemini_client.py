@@ -1,5 +1,6 @@
 from google import genai
 from config.settings import GEMINI_API_KEY, GEMINI_MODEL
+from brain.gemini_client import GeminiClient
 
 
 class GeminiClient:
