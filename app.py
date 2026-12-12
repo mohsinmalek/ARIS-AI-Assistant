@@ -3,17 +3,11 @@ import streamlit as st
 
 # Load API key from Streamlit Secrets
 
+# Load API key from Streamlit Secrets
+
 try:
 if "GEMINI_API_KEY" in st.secrets:
 os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
-
-```
-if "GEMINI_MODEL" in st.secrets:
-    os.environ["GEMINI_MODEL"] = st.secrets["GEMINI_MODEL"]
-```
-
-except Exception:
-pass
 
 from brain.gemini_client import GeminiClient
 
