@@ -185,5 +185,4 @@ Conversation:
 
         except Exception as error:
 
-            st.error(f"ARIS Error: {error}")
-```
+            st.error(f"ARIS Error: {error}") 
